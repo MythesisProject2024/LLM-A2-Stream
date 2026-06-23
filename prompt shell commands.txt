@@ -1,0 +1,72 @@
+
+cd C:\Users\SABEUR\Documents\Codex\2026-06-09\adaptative-stream-application-scheduling-in-distributed\project
+
+python -m adaptive_stream_agents
+
+python -m unittest discover -s tests -v
+
+python -m adaptive_stream_agents --engine langgraph --llm mock
+
+set OPENAI_API_KEY=da5dee4d233641fd8481b45bdc1bffcd.btmPtLG7IOK1ZKx9Xs3r2-1u
+
+python -m adaptive_stream_agents --engine langgraph --llm openai --model gpt-4o-mini
+##########################################
+
+using llm:
+python -m adaptive_stream_agents --engine langgraph --llm ollama --model llama3
+
+python -m adaptive_stream_agents --engine langgraph --llm ollama --model phi
+
+python -m adaptive_stream_agents --engine langgraph --llm ollama --agent-models A0=llama3,A1=phi,A2=phi,A3=llama3,A4=ollama/gpt-oss:20b-cloud --ollama-url http://localhost:11434
+
+python -m adaptive_stream_agents --engine langgraph --llm ollama --agent-models A0=chevalblanc/gpt-4o-mini,A1=phi3:medium,A2=phi3:medium,A3=phi3:medium,A4=ollama/gpt-oss:20b-cloud --ollama-url http://localhost:11434
+
+
+
+python -m adaptive_stream_agents --engine langgraph --llm ollama --model llama3 --ollama-url http://localhost:11434
+
+###################################################
+M1 = rule-based multi-agent Contract-Net
+M2 = rule-based multi-agent multi-round Contract-Net
+M3 = LLM-based multi-agent Contract-Net using LangGraph
+#########################################
+For M1 and M2:
+each agent is represented by EdgeClusterAgent
+each agent has local cluster state
+each agent evaluates proposals using the objective/rule-based function
+no LLM is called
+decisions are based on confidence scores, feasibility, and constraints
+So yes, they are multi-agent, because several agents participate and exchange proposals conceptually.
+But they are rule-based multi-agent, not agentic-AI/LLM-based.
+#######################################################
+
+
+Scenario 1: Dynamic ECG offloading under workload fluctuation
+Scenario 2: New stream/task type without rewriting rules
+Scenario 3: Conflict resolution with multiple simultaneous offloading requests
+
+############################################# scenario 1
+python -m adaptive_stream_agents --scenario dynamic-ecg --llm mock
+
+python -m adaptive_stream_agents --scenario dynamic-ecg --llm ollama --model llama3
+
+python -m adaptive_stream_agents --scenario dynamic-ecg --llm ollama --model chevalblanc/gpt-4o-mini
+
+
+
+
+############################################# scenarios 3
+Now in Scenario 3:
+- M1 uses no LLM: rule-based classic Contract-Net.
+- M2 uses no LLM: rule-based multi-round Contract-Net.
+- M3 always uses the selected LLM adapter for agent proposal reasoning, then objective validation checks feasibility.
+
+Run M3 with mock LLM:
+python -m adaptive_stream_agents --scenario conflict --llm mock
+
+Run M3 with Ollama llama3:
+python -m adaptive_stream_agents --scenario conflict --llm ollama --model llama3
+
+Run M3 with different LLMs per agent:
+python -m adaptive_stream_agents --scenario conflict --llm ollama --agent-models A0=llama3,A1=phi,A2=phi,A3=llama3,A4=ollama/gpt-oss:20b-cloud
+
